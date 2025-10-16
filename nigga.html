@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarMotion — Главная</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      transition: background 0.5s, color 0.5s;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: var(--header-bg);
+      color: var(--text);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    header h1 {
+      color: var(--accent);
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover {
+      color: var(--accent);
+    }
+    .theme-toggle {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .theme-toggle:hover {
+      opacity: 0.8;
+    }
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+      background: var(--hero-bg);
+      color: var(--text);
+    }
+    .hero h2 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      padding: 50px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .card h3 {
+      padding: 15px;
+      color: var(--accent);
+    }
+    .card p {
+      padding: 0 15px 20px;
+      color: var(--text);
+    }
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: var(--header-bg);
+      color: var(--text);
+    }
+
+    /* ТЕМЫ */
+    :root {
+      --accent: #ff4747;
+      --header-bg: #111;
+      --hero-bg: linear-gradient(135deg, #1a1a1a, #000);
+      --card-bg: #1f1f1f;
+      --text: #f5f5f5;
+      --body-bg: #121212;
+    }
+    body.light {
+      --accent: #d40000;
+      --header-bg: #fff;
+      --hero-bg: linear-gradient(135deg, #f0f0f0, #e6e6e6);
+      --card-bg: #fff;
+      --text: #222;
+      --body-bg: #f9f9f9;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>CarMotion</h1>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="models.html">Модели</a>
+      <a href="reviews.html">Отзывы</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <button class="theme-toggle" id="themeBtn">🌙 Тема</button>
+  </header>
+
+  <section class="hero">
+    <h2>Скорость. Стиль. Надёжность.</h2>
+    <p>CarMotion — лучшие автомобили, созданные для твоей свободы.</p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a" alt="Car">
+      <h3>Sport GT</h3>
+      <p>Идеален для тех, кто любит скорость и дизайн премиум-класса.</p>
+    </div>
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d" alt="Car">
+      <h3>Urban Line</h3>
+      <p>Комфорт, технология и экономия топлива в одном кузове.</p>
+    </div>
+    <div class="card">
+      <img src="https://mir-s3-cdn-cf.behance.net/project_modules/fs/b9e6df107467131.5fa80e6b18f10.jpg">
+      <h3>Offroad X</h3>
+      <p>Покоряй бездорожье с уверенностью и мощью CarMotion.</p>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 CarMotion. Все права защищены.
+  </footer>
+
+  <script>
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.onclick = () => {
+      document.body.classList.toggle('light');
+      themeBtn.textContent = document.body.classList.contains('light') ? '🌙 Тёмная' : '☀️ Светлая';
+    };
+  </script>
+</body>
+</html>
